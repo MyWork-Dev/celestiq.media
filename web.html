@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Celestiq — Digital Agency</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ───── THEME VARIABLES ───── */
+:root[data-theme="dark"] {
+  --bg: #0c0c0c;
+  --bg2: #111111;
+  --surface: #161616;
+  --border: rgba(255,255,255,0.08);
+  --border-light: rgba(255,255,255,0.14);
+  --text: #f0ede8;
+  --text-muted: rgba(240,237,232,0.50);
+  --text-dim: rgba(240,237,232,0.28);
+  --btn-bg: #f0ede8;
+  --btn-color: #0c0c0c;
+  --toggle-bg: rgba(255,255,255,0.08);
+  --toggle-icon: '☀';
+  --wordmark-opacity: rgba(240,237,232,0.05);
+  --hero-right-bg: #111;
+  --strip-filter: grayscale(20%);
+}
+
+:root[data-theme="light"] {
+  --bg: #f2f0ec;
+  --bg2: #eae8e4;
+  --surface: #e4e1dc;
+  --border: rgba(0,0,0,0.08);
+  --border-light: rgba(0,0,0,0.14);
+  --text: #1a1816;
+  --text-muted: rgba(26,24,22,0.52);
+  --text-dim: rgba(26,24,22,0.30);
+  --btn-bg: #1a1816;
+  --btn-color: #f2f0ec;
+  --toggle-bg: rgba(0,0,0,0.08);
+  --toggle-icon: '☾';
+  --wordmark-opacity: rgba(26,24,22,0.06);
+  --hero-right-bg: #e4e1dc;
+  --strip-filter: grayscale(10%);
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  transition: background 0.35s ease, color 0.35s ease;
+}
+
+/* ───── NAV ───── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 36px;
+  height: 64px;
+  background: var(--bg);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  transition: background 0.35s ease;
+}
+
+.nav-logo {
+  font-family: 'DM Serif Display', serif;
+  font-size: 21px;
+  color: var(--text);
+  text-decoration: none;
+  letter-spacing: -0.3px;
+  transition: color 0.35s;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  list-style: none;
+}
+.nav-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 400;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--text); }
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Theme Toggle */
+.theme-toggle {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--border-light);
+  background: var(--toggle-bg);
+  color: var(--text);
+  font-size: 15px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+  flex-shrink: 0;
+}
+.theme-toggle:hover { background: var(--border-light); transform: rotate(20deg); }
+
+.btn-nav {
+  background: var(--btn-bg);
+  color: var(--btn-color);
+  padding: 9px 20px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: opacity 0.2s;
+  white-space: nowrap;
+}
+.btn-nav:hover { opacity: 0.82; }
+
+/* Hamburger */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 4px;
+  background: none;
+  border: none;
+}
+.hamburger span {
+  display: block;
+  width: 22px; height: 2px;
+  background: var(--text);
+  border-radius: 2px;
+  transition: transform 0.3s, opacity 0.3s, background 0.35s;
+}
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Mobile menu */
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: 64px; left: 0; right: 0;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  padding: 24px 24px 32px;
+  z-index: 199;
+  flex-direction: column;
+  gap: 20px;
+  transition: background 0.35s;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 500;
+  transition: color 0.2s;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+.mobile-menu a:last-child { border-bottom: none; }
+.mobile-menu a:hover { color: var(--text); }
+
+/* ───── HERO ───── */
+#header {
+  min-height: 100vh;
+  padding-top: 64px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  position: relative;
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.hero-left {
+  padding: 80px 48px 72px 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--border-light);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-bottom: 36px;
+  width: fit-content;
+  transition: border-color 0.35s, color 0.35s;
+}
+.badge-dot {
+  width: 6px; height: 6px;
+  background: #4ade80;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1}50%{opacity:0.4} }
+
+.hero-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(42px, 5.5vw, 88px);
+  line-height: 1.03;
+  letter-spacing: -2.5px;
+  color: var(--text);
+  margin-bottom: 24px;
+  transition: color 0.35s;
+}
+
+.hero-subtitle {
+  font-size: 16px;
+  color: var(--text-muted);
+  max-width: 460px;
+  line-height: 1.68;
+  margin-bottom: 40px;
+  transition: color 0.35s;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 56px;
+}
+
+.btn-primary {
+  background: var(--btn-bg);
+  color: var(--btn-color);
+  padding: 14px 28px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: opacity 0.2s, transform 0.2s, background 0.35s, color 0.35s;
+}
+.btn-primary:hover { opacity: 0.85; transform: translateY(-1px); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text);
+  padding: 14px 28px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  border: 1px solid var(--border-light);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: border-color 0.2s, transform 0.2s, color 0.35s;
+}
+.btn-ghost:hover { border-color: var(--text-muted); transform: translateY(-1px); }
+
+.hero-trust {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.avatars { display: flex; }
+.avatars img {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  border: 2px solid var(--bg);
+  margin-left: -9px;
+  object-fit: cover;
+  transition: border-color 0.35s;
+}
+.avatars img:first-child { margin-left: 0; }
+.trust-info { display: flex; flex-direction: column; gap: 2px; }
+.trust-stars { color: #f59e0b; font-size: 11px; letter-spacing: 1px; }
+.trust-text { font-size: 13px; color: var(--text-muted); transition: color 0.35s; }
+.trust-text strong { color: var(--text); transition: color 0.35s; }
+
+/* Hero Right — scroll loop */
+.hero-right {
+  background: var(--hero-right-bg);
+  border-left: 1px solid var(--border);
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  transition: background 0.35s, border-color 0.35s;
+}
+
+.hero-scroll-track {
+  display: flex;
+  flex-direction: column;
+  animation: heroScroll 22s linear infinite;
+  gap: 12px;
+  padding: 12px;
+  width: 100%;
+}
+.hero-scroll-track:hover { animation-play-state: paused; }
+
+@keyframes heroScroll {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-50%); }
+}
+
+.hero-img-item {
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  flex-shrink: 0;
+  position: relative;
+}
+.hero-img-item img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  display: block;
+  filter: var(--strip-filter);
+  transition: filter 0.3s, transform 0.4s;
+}
+.hero-img-item:hover img { filter: grayscale(0%); transform: scale(1.03); }
+.hero-img-label {
+  position: absolute;
+  bottom: 12px;
+  left: 14px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.7);
+  background: rgba(0,0,0,0.4);
+  backdrop-filter: blur(6px);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+/* ───── MARQUEE ───── */
+.marquee-section {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+  padding: 20px 0;
+  background: var(--bg);
+  transition: background 0.35s, border-color 0.35s;
+}
+.marquee-track {
+  display: flex;
+  gap: 72px;
+  animation: marquee 30s linear infinite;
+  width: max-content;
+}
+.marquee-track:hover { animation-play-state: paused; }
+.marquee-item {
+  font-family: 'DM Serif Display', serif;
+  font-size: 15px;
+  color: var(--text-dim);
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  letter-spacing: 0.5px;
+  transition: color 0.35s;
+}
+.marquee-item::before { content: '✦'; font-size: 10px; }
+@keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+/* ───── PROJECTS STRIP ───── */
+.projects-strip {
+  overflow: hidden;
+  padding: 44px 0;
+  border-bottom: 1px solid var(--border);
+  transition: border-color 0.35s;
+}
+.projects-strip-track {
+  display: flex;
+  gap: 14px;
+  animation: projectsScroll 40s linear infinite;
+  width: max-content;
+}
+.strip-img {
+  width: 240px; height: 340px;
+  border-radius: 16px;
+  object-fit: cover;
+  flex-shrink: 0;
+  filter: var(--strip-filter);
+  transition: filter 0.3s, transform 0.3s;
+}
+.strip-img:hover { filter: grayscale(0%); transform: scale(1.02); }
+@keyframes projectsScroll { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+/* ───── SECTION COMMONS ───── */
+section { padding: 96px 36px; }
+.section-tag {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 22px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: color 0.35s;
+}
+.section-tag::after { content:''; flex:1; max-width:40px; height:1px; background:var(--border-light); }
+.section-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(34px, 4.2vw, 58px);
+  line-height: 1.08;
+  letter-spacing: -1.5px;
+  color: var(--text);
+  max-width: 680px;
+  margin-bottom: 18px;
+  transition: color 0.35s;
+}
+.section-subtitle {
+  font-size: 16px;
+  color: var(--text-muted);
+  max-width: 500px;
+  line-height: 1.68;
+  margin-bottom: 52px;
+  transition: color 0.35s;
+}
+
+/* ───── WHY ───── */
+#why {
+  border-bottom: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  transition: border-color 0.35s;
+}
+.why-number { font-size:11px; letter-spacing:2px; color:var(--text-dim); text-transform:uppercase; margin-bottom:16px; transition:color 0.35s; }
+.why-body { font-size:17px; color:var(--text-muted); line-height:1.72; max-width:480px; transition:color 0.35s; }
+
+/* ───── SERVICES ───── */
+#services { border-bottom: 1px solid var(--border); transition: border-color 0.35s; }
+.services-header { display:grid; grid-template-columns:1fr 1fr; gap:40px; margin-bottom:64px; align-items:end; }
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: background 0.35s, border-color 0.35s;
+}
+.service-card {
+  background: var(--bg);
+  padding: 44px 38px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  transition: background 0.3s;
+}
+.service-card:hover { background: var(--surface); }
+.service-num { font-size:11px; color:var(--text-dim); letter-spacing:1.5px; text-transform:uppercase; transition:color 0.35s; }
+.service-img { width:100%; height:200px; object-fit:cover; border-radius:12px; }
+.service-title { font-family:'DM Serif Display',serif; font-size:24px; letter-spacing:-0.5px; line-height:1.2; color:var(--text); transition:color 0.35s; }
+.service-desc { font-size:14px; color:var(--text-muted); line-height:1.65; transition:color 0.35s; }
+.service-list-label { font-size:12px; color:var(--text-dim); letter-spacing:0.8px; text-transform:uppercase; margin-bottom:10px; transition:color 0.35s; }
+.service-list { list-style:none; display:flex; flex-direction:column; gap:8px; }
+.service-list li { font-size:13px; color:var(--text-muted); display:flex; align-items:center; gap:8px; transition:color 0.35s; }
+.service-list li::before { content:'—'; color:var(--text-dim); font-size:11px; }
+
+/* ───── PROCESS ───── */
+#process { border-bottom:1px solid var(--border); transition:border-color 0.35s; }
+.process-header { display:grid; grid-template-columns:1fr 1fr; gap:40px; margin-bottom:64px; align-items:end; }
+.process-steps {
+  display:grid; grid-template-columns:repeat(3,1fr);
+  gap:1px; background:var(--border); border:1px solid var(--border);
+  border-radius:20px; overflow:hidden; margin-bottom:72px;
+  transition:background 0.35s, border-color 0.35s;
+}
+.process-step { background:var(--bg); padding:44px 34px; transition:background 0.3s; }
+.process-step:hover { background:var(--surface); }
+.process-step-num { font-size:11px; color:var(--text-dim); letter-spacing:1.5px; text-transform:uppercase; margin-bottom:22px; transition:color 0.35s; }
+.process-step-title { font-family:'DM Serif Display',serif; font-size:22px; color:var(--text); margin-bottom:14px; letter-spacing:-0.3px; transition:color 0.35s; }
+.process-step-desc { font-size:14px; color:var(--text-muted); line-height:1.65; transition:color 0.35s; }
+
+.stats-ticker { overflow:hidden; border-top:1px solid var(--border); padding:26px 0; transition:border-color 0.35s; }
+.stats-track { display:flex; gap:72px; animation:marquee 25s linear infinite; width:max-content; }
+.stat-item { display:flex; align-items:center; gap:22px; white-space:nowrap; }
+.stat-num { font-family:'DM Serif Display',serif; font-size:30px; letter-spacing:-1px; color:var(--text); transition:color 0.35s; }
+.stat-sep { color:var(--text-dim); font-size:11px; letter-spacing:2px; text-transform:uppercase; transition:color 0.35s; }
+.stat-label { font-size:13px; color:var(--text-muted); transition:color 0.35s; }
+
+/* ───── WORK ───── */
+#work { border-bottom:1px solid var(--border); transition:border-color 0.35s; }
+.work-header { display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:52px; flex-wrap:wrap; gap:20px; }
+.work-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
+.work-card { border-radius:16px; overflow:hidden; position:relative; cursor:pointer; }
+.work-card img { width:100%; height:400px; object-fit:cover; display:block; transition:transform 0.5s ease; }
+.work-card:hover img { transform:scale(1.03); }
+.work-card-overlay {
+  position:absolute; bottom:0; left:0; right:0;
+  padding:28px; background:linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 100%);
+  opacity:0; transition:opacity 0.3s;
+  display:flex; flex-direction:column; gap:4px;
+}
+.work-card:hover .work-card-overlay { opacity:1; }
+.work-card-title { font-family:'DM Serif Display',serif; font-size:22px; color:white; letter-spacing:-0.5px; }
+.work-card-meta { font-size:12px; color:rgba(255,255,255,0.55); letter-spacing:0.5px; }
+
+/* ───── BENEFITS ───── */
+#benefits { border-bottom:1px solid var(--border); transition:border-color 0.35s; }
+.benefits-header { margin-bottom:60px; }
+.benefits-grid {
+  display:grid; grid-template-columns:repeat(3,1fr);
+  gap:1px; background:var(--border); border:1px solid var(--border);
+  border-radius:20px; overflow:hidden;
+  transition:background 0.35s, border-color 0.35s;
+}
+.benefit-card { background:var(--bg); padding:38px 34px; transition:background 0.3s; }
+.benefit-card:hover { background:var(--surface); }
+.benefit-num { font-size:11px; color:var(--text-dim); letter-spacing:1.5px; text-transform:uppercase; margin-bottom:18px; transition:color 0.35s; }
+.benefit-title { font-family:'DM Serif Display',serif; font-size:19px; color:var(--text); margin-bottom:10px; letter-spacing:-0.3px; transition:color 0.35s; }
+.benefit-desc { font-size:14px; color:var(--text-muted); line-height:1.65; transition:color 0.35s; }
+
+/* ───── REVIEWS ───── */
+#reviews { border-bottom:1px solid var(--border); transition:border-color 0.35s; }
+.reviews-header { margin-bottom:52px; }
+.reviews-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+.review-card {
+  background:var(--surface); border:1px solid var(--border);
+  border-radius:20px; padding:32px;
+  display:flex; flex-direction:column; gap:18px;
+  transition:border-color 0.3s, transform 0.3s, background 0.35s;
+}
+.review-card:hover { border-color:var(--border-light); transform:translateY(-2px); }
+.review-rating { font-size:13px; color:var(--text-muted); font-weight:500; display:flex; align-items:center; gap:6px; transition:color 0.35s; }
+.review-rating::before { content:'★★★★★'; color:#f0c040; font-size:11px; letter-spacing:1px; }
+.review-text { font-family:'DM Serif Display',serif; font-size:16px; line-height:1.55; color:var(--text); flex:1; transition:color 0.35s; }
+.review-author { display:flex; align-items:center; gap:12px; }
+.review-avatar { width:38px; height:38px; border-radius:50%; object-fit:cover; border:1px solid var(--border-light); }
+.review-name { font-size:14px; font-weight:600; color:var(--text); transition:color 0.35s; }
+.review-role { font-size:12px; color:var(--text-dim); transition:color 0.35s; }
+
+/* ───── COUNTERS ───── */
+.counters-section {
+  display:grid; grid-template-columns:repeat(4,1fr);
+  gap:1px; background:var(--border);
+  border-top:1px solid var(--border); border-bottom:1px solid var(--border);
+  transition:background 0.35s, border-color 0.35s;
+}
+.counter-item { padding:44px 36px; background:var(--bg); text-align:center; transition:background 0.3s; }
+.counter-item:hover { background:var(--surface); }
+.counter-num { font-family:'DM Serif Display',serif; font-size:48px; letter-spacing:-2px; color:var(--text); line-height:1; margin-bottom:8px; transition:color 0.35s; }
+.counter-label { font-size:13px; color:var(--text-muted); transition:color 0.35s; }
+
+/* ───── PRICING ───── */
+#pricing { border-bottom:1px solid var(--border); transition:border-color 0.35s; }
+.pricing-header { margin-bottom:52px; }
+.pricing-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:36px; }
+.pricing-card {
+  background:var(--surface); border:1px solid var(--border);
+  border-radius:20px; padding:38px 34px;
+  display:flex; flex-direction:column; gap:0;
+  transition:border-color 0.3s, transform 0.3s, background 0.35s;
+  position:relative;
+}
+.pricing-card.featured { border-color:var(--border-light); background:var(--bg2); }
+
+[data-theme="dark"] .pricing-card.featured { background:#1a1a1a; }
+[data-theme="light"] .pricing-card.featured { background:#dbd8d3; }
+
+.pricing-card.featured::before {
+  content:'Popular';
+  position:absolute; top:-12px; left:50%; transform:translateX(-50%);
+  background:var(--btn-bg); color:var(--btn-color);
+  font-size:11px; font-weight:700; letter-spacing:1px; text-transform:uppercase;
+  padding:4px 14px; border-radius:999px;
+}
+.pricing-card:hover { border-color:var(--border-light); transform:translateY(-2px); }
+.pricing-plan { font-size:13px; font-weight:600; color:var(--text-muted); text-transform:uppercase; letter-spacing:1px; margin-bottom:6px; transition:color 0.35s; }
+.pricing-desc { font-size:13px; color:var(--text-dim); margin-bottom:24px; transition:color 0.35s; }
+.pricing-price { font-family:'DM Serif Display',serif; font-size:44px; letter-spacing:-2px; color:var(--text); line-height:1; margin-bottom:4px; transition:color 0.35s; }
+.pricing-period { font-size:13px; color:var(--text-dim); margin-bottom:28px; transition:color 0.35s; }
+.pricing-divider { height:1px; background:var(--border); margin-bottom:24px; }
+.pricing-features { list-style:none; display:flex; flex-direction:column; gap:11px; flex:1; margin-bottom:28px; }
+.pricing-features li { font-size:14px; color:var(--text-muted); display:flex; align-items:center; gap:10px; transition:color 0.35s; }
+.pricing-features li::before { content:'✓'; color:var(--text); font-size:12px; font-weight:700; flex-shrink:0; transition:color 0.35s; }
+.pricing-badges { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; }
+.pricing-badge { border:1px solid var(--border); border-radius:999px; padding:6px 14px; font-size:12px; color:var(--text-muted); transition:border-color 0.35s, color 0.35s; }
+
+/* ───── FAQs ───── */
+#faqs { border-bottom:1px solid var(--border); transition:border-color 0.35s; }
+.faqs-inner { display:grid; grid-template-columns:1fr 1.4fr; gap:72px; align-items:start; }
+.faq-list {
+  display:flex; flex-direction:column; gap:0;
+  border:1px solid var(--border); border-radius:20px; overflow:hidden;
+  transition:border-color 0.35s;
+}
+.faq-item { border-bottom:1px solid var(--border); background:var(--surface); transition:background 0.35s, border-color 0.35s; }
+.faq-item:last-child { border-bottom:none; }
+.faq-question {
+  width:100%; background:none; border:none; color:var(--text);
+  font-family:'DM Sans',sans-serif; font-size:15px; font-weight:500; text-align:left;
+  padding:22px 26px; cursor:pointer;
+  display:flex; align-items:center; justify-content:space-between; gap:14px;
+  transition:color 0.2s;
+}
+.faq-icon {
+  width:20px; height:20px; border-radius:50%; border:1px solid var(--border-light);
+  display:flex; align-items:center; justify-content:center;
+  font-size:14px; color:var(--text-muted); flex-shrink:0;
+  transition:transform 0.3s, border-color 0.35s;
+}
+.faq-item.open .faq-icon { transform:rotate(45deg); }
+.faq-answer {
+  max-height:0; overflow:hidden; transition:max-height 0.4s ease;
+  font-size:14px; color:var(--text-muted); line-height:1.72;
+  padding:0 26px; transition:color 0.35s;
+}
+.faq-item.open .faq-answer { max-height:200px; padding:0 26px 22px; }
+
+/* ───── CTA BAND ───── */
+.cta-band {
+  padding:96px 36px; text-align:center; border-bottom:1px solid var(--border);
+  display:flex; flex-direction:column; align-items:center; gap:28px;
+  position:relative; overflow:hidden;
+  transition:border-color 0.35s;
+}
+.cta-band::before {
+  content:''; position:absolute; top:50%; left:50%;
+  transform:translate(-50%,-50%);
+  width:600px; height:600px;
+  background:radial-gradient(circle, rgba(240,237,232,0.04) 0%, transparent 70%);
+  pointer-events:none;
+}
+[data-theme="light"] .cta-band::before {
+  background:radial-gradient(circle, rgba(26,24,22,0.04) 0%, transparent 70%);
+}
+.cta-title {
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(34px,5vw,68px);
+  letter-spacing:-2px; color:var(--text); text-align:center; line-height:1.1;
+  transition:color 0.35s;
+}
+.cta-title em { font-style:italic; color:var(--text-muted); transition:color 0.35s; }
+
+/* ───── FOOTER ───── */
+footer {
+  padding: 64px 36px 0;
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+  transition: background 0.35s, border-color 0.35s;
+}
+.footer-top {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 48px;
+  padding-bottom: 56px;
+  border-bottom: 1px solid var(--border);
+  transition: border-color 0.35s;
+}
+.footer-newsletter-label { font-size:12px; color:var(--text-dim); letter-spacing:1px; text-transform:uppercase; margin-bottom:14px; transition:color 0.35s; }
+.footer-newsletter-desc { font-size:14px; color:var(--text-muted); line-height:1.6; margin-bottom:18px; transition:color 0.35s; }
+.newsletter-form {
+  display:flex; gap:0;
+  border:1px solid var(--border-light); border-radius:999px;
+  overflow:hidden; background:var(--surface);
+  transition:border-color 0.35s, background 0.35s;
+}
+.newsletter-form input {
+  flex:1; background:none; border:none; outline:none;
+  color:var(--text); font-family:'DM Sans',sans-serif; font-size:13px; padding:11px 16px;
+  transition:color 0.35s;
+}
+.newsletter-form input::placeholder { color:var(--text-dim); }
+.newsletter-form button {
+  background:var(--btn-bg); color:var(--btn-color);
+  border:none; padding:11px 18px; font-family:'DM Sans',sans-serif;
+  font-size:13px; font-weight:600; cursor:pointer; border-radius:999px; margin:3px;
+  transition:opacity 0.2s, background 0.35s, color 0.35s;
+}
+.newsletter-form button:hover { opacity:0.85; }
+
+.footer-follow-label { font-size:12px; color:var(--text-dim); letter-spacing:1px; text-transform:uppercase; margin-bottom:14px; margin-top:22px; transition:color 0.35s; }
+.footer-socials { display:flex; gap:10px; }
+.footer-social {
+  width:34px; height:34px; border-radius:50%; border:1px solid var(--border);
+  display:flex; align-items:center; justify-content:center;
+  color:var(--text-muted); text-decoration:none; font-size:13px;
+  transition:border-color 0.2s, color 0.2s, background 0.35s;
+}
+.footer-social:hover { border-color:var(--border-light); color:var(--text); }
+
+.footer-col-label { font-size:12px; color:var(--text-dim); letter-spacing:1px; text-transform:uppercase; margin-bottom:18px; transition:color 0.35s; }
+.footer-col-links { list-style:none; display:flex; flex-direction:column; gap:12px; }
+.footer-col-links a { color:var(--text-muted); text-decoration:none; font-size:14px; transition:color 0.2s; }
+.footer-col-links a:hover { color:var(--text); }
+
+.footer-bottom {
+  padding:22px 0;
+  display:flex; align-items:center; justify-content:space-between;
+  flex-wrap:wrap; gap:10px;
+}
+.footer-copy { font-size:13px; color:var(--text-dim); transition:color 0.35s; }
+.footer-copy a { color:var(--text-muted); text-decoration:none; }
+.footer-copy a:hover { color:var(--text); }
+
+/* ─── BIG WORDMARK (reference style) ─── */
+.footer-wordmark {
+  overflow: hidden;
+  border-top: 1px solid var(--border);
+  padding: 0;
+  background: var(--bg);
+  transition: background 0.35s, border-color 0.35s;
+}
+.wordmark-text {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(100px, 18vw, 220px);
+  letter-spacing: -6px;
+  color: var(--wordmark-opacity);
+  line-height: 0.85;
+  user-select: none;
+  white-space: nowrap;
+  display: block;
+  padding: 0 0 0 -10px;
+  margin: 0;
+  transition: color 0.35s;
+}
+
+/* ───── FADE IN ───── */
+.fade-in { opacity:0; transform:translateY(22px); transition:opacity 0.6s ease, transform 0.6s ease; }
+.fade-in.visible { opacity:1; transform:translateY(0); }
+
+/* ───── RESPONSIVE ───── */
+@media (max-width: 1024px) {
+  #header { grid-template-columns: 1fr 1fr; }
+  .hero-left { padding: 64px 32px 64px 28px; }
+}
+
+@media (max-width: 900px) {
+  nav { padding: 0 20px; }
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+
+  section { padding: 64px 20px; }
+
+  /* Hero becomes stacked */
+  #header { grid-template-columns: 1fr; }
+  .hero-left { padding: 60px 20px 48px; }
+  .hero-right {
+    height: 380px;
+    border-left: none;
+    border-top: 1px solid var(--border);
+  }
+  .hero-scroll-track { flex-direction: row; animation: heroScrollH 22s linear infinite; gap: 12px; padding: 12px; }
+  @keyframes heroScrollH { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+  .hero-img-item { width: 260px; height: 100%; }
+  .hero-img-item img { width: 260px; height: 340px; }
+
+  #why { grid-template-columns: 1fr; gap: 36px; }
+  .services-header { grid-template-columns: 1fr; }
+  .services-grid { grid-template-columns: 1fr; }
+  .process-header { grid-template-columns: 1fr; }
+  .process-steps { grid-template-columns: 1fr; }
+  .work-grid { grid-template-columns: 1fr; }
+  .benefits-grid { grid-template-columns: 1fr; }
+  .reviews-grid { grid-template-columns: 1fr; }
+  .counters-section { grid-template-columns: repeat(2,1fr); }
+  .pricing-grid { grid-template-columns: 1fr; }
+  .faqs-inner { grid-template-columns: 1fr; gap: 40px; }
+  .footer-top { grid-template-columns: 1fr 1fr; }
+  .wordmark-text { font-size: clamp(72px, 20vw, 140px); letter-spacing: -3px; }
+}
+
+@media (max-width: 600px) {
+  nav { padding: 0 16px; height: 58px; }
+  section { padding: 52px 16px; }
+  .hero-left { padding: 48px 16px 40px; }
+  .hero-title { font-size: clamp(38px, 10vw, 60px); letter-spacing: -1.5px; }
+  .footer-top { grid-template-columns: 1fr; }
+  .counters-section { grid-template-columns: 1fr 1fr; }
+  .reviews-grid { grid-template-columns: 1fr; }
+  .pricing-grid { grid-template-columns: 1fr; }
+  .wordmark-text { font-size: clamp(60px, 22vw, 100px); letter-spacing: -2px; }
+  .hero-right { height: 300px; }
+  .hero-img-item img { height: 270px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#header" class="nav-logo">Celestiq</a>
+  <ul class="nav-links">
+    <li><a href="#header">Home</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#faqs">FAQs</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">☀</button>
+    <a href="mailto:hello.celestiq@gmail.com" class="btn-nav">Get started</a>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#header" onclick="closeMobile()">Home</a>
+  <a href="#services" onclick="closeMobile()">Services</a>
+  <a href="#work" onclick="closeMobile()">Work</a>
+  <a href="#pricing" onclick="closeMobile()">Pricing</a>
+  <a href="#faqs" onclick="closeMobile()">FAQs</a>
+  <a href="mailto:hello.celestiq@gmail.com" onclick="closeMobile()">Get started →</a>
+</div>
+
+<!-- HERO — split layout -->
+<section id="header">
+  <!-- LEFT: static content -->
+  <div class="hero-left">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      2 slots available this month
+    </div>
+    <h1 class="hero-title">All the growth you need. One monthly rate.</h1>
+    <p class="hero-subtitle">A digital agency for startups and founders who need senior-level work, fast — without the overhead of a full-time team.</p>
+    <div class="hero-actions">
+      <a href="mailto:hello.celestiq@gmail.com" class="btn-primary">Book an intro call →</a>
+      <a href="#services" class="btn-ghost">View Services</a>
+    </div>
+    <div class="hero-trust">
+      <div class="avatars">
+        <img src="https://i.pinimg.com/1200x/19/1d/22/191d2215073c19d59055c807498089a3.jpg" alt="client" />
+        <img src="https://i.pinimg.com/1200x/19/1d/22/191d2215073c19d59055c807498089a3.jpg" alt="client" />
+        <img src="https://i.pinimg.com/1200x/19/1d/22/191d2215073c19d59055c807498089a3.jpg" alt="client" />
+        <img src="https://i.pinimg.com/1200x/19/1d/22/191d2215073c19d59055c807498089a3.jpg" alt="client" />
+      </div>
+      <div class="trust-info">
+        <div class="trust-stars">★★★★★</div>
+        <p class="trust-text"><strong>Trusted by 100+ businesses</strong> — They hit their targets. You're next.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: continuous scroll loop -->
+  <div class="hero-right">
+    <div class="hero-scroll-track" id="heroTrack">
+      <div class="hero-img-item">
+        <img src="https://i.pinimg.com/1200x/19/1d/22/191d2215073c19d59055c807498089a3.jpg" alt="Shopify Development" />
+        <div class="hero-img-label">Shopify Dev</div>
+      </div>
+      <div class="hero-img-item">
+        <img src="https://i.pinimg.com/1200x/19/1d/22/191d2215073c19d59055c807498089a3.jpg" alt="Performance Marketing" />
+        <div class="hero-img-label">Performance Mktg</div>
+      </div>
+      <div class="hero-img-item">
+        <img src="https://i.pinimg.com/1200x/19/1d/22/191d2215073c19d59055c807498089a3.jpg" alt="AI Creatives" />
+        <div class="hero-img-label">AI Creatives</div>
+      </div>
+      <div class="hero-img-item">
+        <img src="https://i.pinimg.com/1200x/19/1d/22/191d2215073c19d59055c807498089a3.jpg" alt="Video Editing" />
+        <div class="hero-img-label">Video Editing</div>
+      </div>
+      <div class="hero-img-item">
+        <img src="https://i.pinimg.com/1200x/19/1d/22/191d2215073c19d59055c807498089a3.jpg" alt="Brand Design" />
+        <div class="hero-img-label">Brand Design</div>
+      </div>
+      <!-- Duplicate for seamless loop -->
+      <div class="hero-img-item">
+        <img src="https://i.pinimg.com/1200x/19/1d/22/191d2215073c19d59055c807498089a3.jpg" alt="Shopify Development" />
+        <div class="hero-img-label">Shopify Dev</div>
+      </div>
+      <div class="hero-img-item">
+        <img src="https://i.pinimg.com/1200x/19/1d/22/191d2215073c19d59055c807498089a3.jpg" alt="Performance Marketing" />
+        <div class="hero-img-label">Performance Mktg</div>
+      </div>
+      <div class="hero-img-item">
+        <img src="https://i.pinimg.com/1200x/19/1d/22/191d2215073c19d59055c807498089a3.jpg" alt="AI Creatives" />
+        <div class="hero-img-label">AI Creatives</div>
+      </div>
+      <div class="hero-img-item">
+        <img src="https://i.pinimg.com/1200x/19/1d/22/191d2215073c19d59055c807498089a3.jpg" alt="Video Editing" />
+        <div class="hero-img-label">Video Editing</div>
+      </div>
+      <div class="hero-img-item">
+        <img src="https://i.pinimg.com/1200x/19/1d/22/191d2215073c19d59055c807498089a3.jpg" alt="Brand Design" />
+        <div class="hero-img-label">Brand Design</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <span class="marquee-item">Shopify Development</span>
+    <span class="marquee-item">Performance Marketing</span>
+    <span class="marquee-item">AI Creatives</span>
+    <span class="marquee-item">Video Editing</span>
+    <span class="marquee-item">Shopify Development</span>
+    <span class="marquee-item">Performance Marketing</span>
+    <span class="marquee-item">AI Creatives</span>
+    <span class="marquee-item">Video Editing</span>
+    <span class="marquee-item">Shopify Development</span>
+    <span class="marquee-item">Performance Marketing</span>
+    <span class="marquee-item">AI Creatives</span>
+    <span class="marquee-item">Video Editing</span>
+    <span class="marquee-item">Shopify Development</span>
+    <span class="marquee-item">Performance Marketing</span>
+    <span class="marquee-item">AI Creatives</span>
+    <span class="marquee-item">Video Editing</span>
+  </div>
+</div>
+
+<!-- SCROLLING PROJECTS STRIP -->
+<div class="projects-strip">
+  <div class="projects-strip-track">
+    <img class="strip-img" src="https://i.pinimg.com/1200x/19/1d/22/191d2215073c19d59055c807498089a3.jpg" alt="project" />
+    <img class="strip-img" src="https://i.pinimg.com/1200x/19/1d/22/191d2215073c19d59055c807498089a3.jpg" alt="project" />
+    <img class="strip-img" src="https://i.pinimg.com/1200x/19/1d/22/191d2215073c19d59055c807498089a3.jpg" alt="project" />
+    <img class="strip-img" src="https://i.pinimg.com/1200x/19/1d/22/191d2215073c19d59055c807498089a3.jpg" alt="project" />
+    <img class="strip-img" src="https://i.pinimg.com/1200x/19/1d/22/191d2215073c19d59055c807498089a3.jpg" alt="project" />
+    <img class="strip-img" src="https://i.pinimg.com/1200x/19/1d/22/191d2215073c19d59055c807498089a3.jpg" alt="project" />
+    <img class="strip-img" src="https://i.pinimg.com/1200x/19/1d/22/191d2215073c19d59055c807498089a3.jpg" alt="project" />
+    <img class="strip-img" src="https://i.pinimg.com/1200x/19/1d/22/191d2215073c19d59055c807498089a3.jpg" alt="project" />
+    <img class="strip-img" src="https://i.pinimg.com/1200x/19/1d/22/191d2215073c19d59055c807498089a3.jpg" alt="project" />
+    <img class="strip-img" src="https://i.pinimg.com/1200x/19/1d/22/191d2215073c19d59055c807498089a3.jpg" alt="project" />
+  </div>
+</div>
+
+<!-- WHY -->
+<section id="why" class="fade-in">
+  <div>
+    <div class="why-number">/ 002 / Why Celestiq</div>
+    <h2 class="section-title" style="margin-bottom:0;">The smarter way to grow.</h2>
+  </div>
+  <div>
+    <p class="why-body">Hiring in-house teams takes months. Agencies are slow and unpredictable. Freelancers come and go. Celestiq is growth on subscription — senior work, flat monthly rate, delivered in days. No calls, no scoping, no surprises.</p>
+    <a href="#process" class="btn-ghost" style="margin-top:28px; display:inline-flex;">See how it works</a>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header fade-in">
+    <div>
+      <div class="section-tag">/ 003 / Services</div>
+      <h2 class="section-title" style="margin-bottom:0;">One subscription, every discipline.</h2>
+    </div>
+    <p class="section-subtitle" style="margin-bottom:0; align-self:flex-end;">We combine strategy, speed, and skill to deliver exceptional results — every time.</p>
+  </div>
+  <div class="services-grid fade-in">
+    <div class="service-card">
+      <div class="service-num">001 / Shopify Development</div>
+      <img class="service-img" src="https://i.pinimg.com/1200x/19/1d/22/191d2215073c19d59055c807498089a3.jpg" alt="Shopify Development" />
+      <h3 class="service-title">Stores that convert</h3>
+      <p class="service-desc">Custom Shopify themes, app integrations, and performance-optimized storefronts built to scale your e-commerce revenue.</p>
+      <div>
+        <div class="service-list-label">What's included</div>
+        <ul class="service-list">
+          <li>Custom theme development</li>
+          <li>App integrations</li>
+          <li>Conversion optimization</li>
+          <li>Speed & SEO</li>
+        </ul>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">002 / Performance Marketing</div>
+      <img class="service-img" src="https://i.pinimg.com/1200x/19/1d/22/191d2215073c19d59055c807498089a3.jpg" alt="Performance Marketing" />
+      <h3 class="service-title">Ads that move revenue</h3>
+      <p class="service-desc">Meta, Google & TikTok campaigns engineered for ROAS — from creative strategy to full-funnel optimization.</p>
+      <div>
+        <div class="service-list-label">What's included</div>
+        <ul class="service-list">
+          <li>Paid social & search</li>
+          <li>Funnel strategy</li>
+          <li>Creative testing</li>
+          <li>Analytics & reporting</li>
+        </ul>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">003 / AI Creatives</div>
+      <img class="service-img" src="https://i.pinimg.com/1200x/19/1d/22/191d2215073c19d59055c807498089a3.jpg" alt="AI Creatives" />
+      <h3 class="service-title">Creatives at machine speed</h3>
+      <p class="service-desc">AI-powered ad creatives, product visuals, and content at scale — generated and refined for peak performance.</p>
+      <div>
+        <div class="service-list-label">What's included</div>
+        <ul class="service-list">
+          <li>AI image & video ads</li>
+          <li>Product photography</li>
+          <li>Brand content</li>
+          <li>Batch creative production</li>
+        </ul>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">004 / Video Editing</div>
+      <img class="service-img" src="https://i.pinimg.com/1200x/19/1d/22/191d2215073c19d59055c807498089a3.jpg" alt="Video Editing" />
+      <h3 class="service-title">Videos that stop the scroll</h3>
+      <p class="service-desc">Short-form and long-form video editing optimized for social, ads, and brand storytelling that drives engagement.</p>
+      <div>
+        <div class="service-list-label">What's included</div>
+        <ul class="service-list">
+          <li>Reels & TikTok cuts</li>
+          <li>Ad video editing</li>
+          <li>Motion graphics</li>
+          <li>Brand videos</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="process-header fade-in">
+    <div>
+      <div class="section-tag">/ 004 / Process</div>
+      <h2 class="section-title" style="margin-bottom:0;">Getting results done, better.</h2>
+    </div>
+    <div style="align-self:flex-end;">
+      <p style="font-size:16px;color:var(--text-muted);line-height:1.65;margin-bottom:22px;max-width:400px;">A workflow built for shipping speed — subscribe, request, receive. No calls, no scoping rounds, no surprises.</p>
+      <a href="#pricing" class="btn-ghost">See Pricing</a>
+    </div>
+  </div>
+  <div class="process-steps fade-in">
+    <div class="process-step">
+      <div class="process-step-num">/01</div>
+      <h3 class="process-step-title">Subscribe</h3>
+      <p class="process-step-desc">Pick a plan and get started right away. No calls, no setup — you're in the portal within an hour.</p>
+    </div>
+    <div class="process-step">
+      <div class="process-step-num">/02</div>
+      <h3 class="process-step-title">Request</h3>
+      <p class="process-step-desc">Submit any task you need — Shopify builds, ad creatives, video edits, marketing campaigns, and more.</p>
+    </div>
+    <div class="process-step">
+      <div class="process-step-num">/03</div>
+      <h3 class="process-step-title">Receive</h3>
+      <p class="process-step-desc">Your deliverable is ready in a few business days. Simple, fast, ready to launch — all files included.</p>
+    </div>
+  </div>
+  <div class="stats-ticker">
+    <div class="stats-track">
+      <div class="stat-item"><span class="stat-num">150+</span><span class="stat-sep">//</span><span class="stat-label">Projects delivered</span></div>
+      <div class="stat-item"><span class="stat-num">4.9/5</span><span class="stat-sep">//</span><span class="stat-label">Client rating</span></div>
+      <div class="stat-item"><span class="stat-num">100+</span><span class="stat-sep">//</span><span class="stat-label">Brands scaled</span></div>
+      <div class="stat-item"><span class="stat-num">3x</span><span class="stat-sep">//</span><span class="stat-label">Avg. ROAS delivered</span></div>
+      <div class="stat-item"><span class="stat-num">48hr</span><span class="stat-sep">//</span><span class="stat-label">Avg. delivery time</span></div>
+      <div class="stat-item"><span class="stat-num">150+</span><span class="stat-sep">//</span><span class="stat-label">Projects delivered</span></div>
+      <div class="stat-item"><span class="stat-num">4.9/5</span><span class="stat-sep">//</span><span class="stat-label">Client rating</span></div>
+      <div class="stat-item"><span class="stat-num">100+</span><span class="stat-sep">//</span><span class="stat-label">Brands scaled</span></div>
+      <div class="stat-item"><span class="stat-num">3x</span><span class="stat-sep">//</span><span class="stat-label">Avg. ROAS delivered</span></div>
+      <div class="stat-item"><span class="stat-num">48hr</span><span class="stat-sep">//</span><span class="stat-label">Avg. delivery time</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work">
+  <div class="work-header fade-in">
+    <div>
+      <div class="section-tag">/ 005 / Our Work</div>
+      <h2 class="section-title" style="margin-bottom:0;">Selected work.</h2>
+    </div>
+    <a href="mailto:hello.celestiq@gmail.com" class="btn-ghost">View all projects</a>
+  </div>
+  <div class="work-grid fade-in">
+    <div class="work-card">
+      <img src="https://i.pinimg.com/1200x/19/1d/22/191d2215073c19d59055c807498089a3.jpg" alt="Project 1" />
+      <div class="work-card-overlay">
+        <div class="work-card-title">ShopFusion</div>
+        <div class="work-card-meta">Shopify Development / 2026</div>
+      </div>
+    </div>
+    <div class="work-card">
+      <img src="https://i.pinimg.com/1200x/19/1d/22/191d2215073c19d59055c807498089a3.jpg" alt="Project 2" />
+      <div class="work-card-overlay">
+        <div class="work-card-title">GrowthMeta</div>
+        <div class="work-card-meta">Performance Marketing / 2026</div>
+      </div>
+    </div>
+    <div class="work-card">
+      <img src="https://i.pinimg.com/1200x/19/1d/22/191d2215073c19d59055c807498089a3.jpg" alt="Project 3" />
+      <div class="work-card-overlay">
+        <div class="work-card-title">PixelAI</div>
+        <div class="work-card-meta">AI Creatives / 2025</div>
+      </div>
+    </div>
+    <div class="work-card">
+      <img src="https://i.pinimg.com/1200x/19/1d/22/191d2215073c19d59055c807498089a3.jpg" alt="Project 4" />
+      <div class="work-card-overlay">
+        <div class="work-card-title">FrameCut</div>
+        <div class="work-card-meta">Video Editing / 2025</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section id="benefits">
+  <div class="benefits-header fade-in">
+    <div class="section-tag">/ 006 / Benefits</div>
+    <h2 class="section-title">More results, fewer headaches.</h2>
+    <p class="section-subtitle">Get unlimited work for a simple monthly rate. No hourly billing, no surprises — pause or cancel whenever you need.</p>
+  </div>
+  <div class="benefits-grid fade-in">
+    <div class="benefit-card">
+      <div class="benefit-num">/01</div>
+      <h3 class="benefit-title">Predictable Pricing</h3>
+      <p class="benefit-desc">Simple pricing structure that gives you unlimited work without any surprise invoices.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-num">/02</div>
+      <h3 class="benefit-title">Fast Turnarounds</h3>
+      <p class="benefit-desc">Quick and reliable results to keep your business moving forward. Avg. 48hr delivery.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-num">/03</div>
+      <h3 class="benefit-title">Unlimited Requests</h3>
+      <p class="benefit-desc">We'll handle them one by one — or two at a time with the Pro plan. No caps.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-num">/04</div>
+      <h3 class="benefit-title">Client Portal</h3>
+      <p class="benefit-desc">Manage tasks and updates inside a clean, organized dashboard with full visibility.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-num">/05</div>
+      <h3 class="benefit-title">Top-tier Quality</h3>
+      <p class="benefit-desc">Built with care by a team that treats your brand like their own with senior-level execution.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-num">/06</div>
+      <h3 class="benefit-title">Problem Solving</h3>
+      <p class="benefit-desc">We solve your growth challenges with innovative, data-driven solutions tailored for you.</p>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="reviews-header fade-in">
+    <div class="section-tag">/ 007 / Reviews</div>
+    <h2 class="section-title">Success stories.</h2>
+    <p class="section-subtitle">Discover how our subscription helps innovative brands grow smarter and faster.</p>
+  </div>
+  <div class="reviews-grid fade-in">
+    <div class="review-card">
+      <div class="review-rating">4.9 Rating</div>
+      <p class="review-text">"Proactive, precise, and easy to work with — no hand-holding needed, just smooth collaboration from start to finish."</p>
+      <div class="review-author">
+        <img class="review-avatar" src="https://i.pinimg.com/1200x/19/1d/22/191d2215073c19d59055c807498089a3.jpg" alt="Jared Kim" />
+        <div><div class="review-name">Jared Kim</div><div class="review-role">Marketing Director</div></div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-rating">5.0 Rating</div>
+      <p class="review-text">"Felt like an embedded team with zero friction; communication was clear, and revisions landed perfectly on the first go."</p>
+      <div class="review-author">
+        <img class="review-avatar" src="https://i.pinimg.com/1200x/19/1d/22/191d2215073c19d59055c807498089a3.jpg" alt="Maya Collins" />
+        <div><div class="review-name">Maya Collins</div><div class="review-role">Head of Product</div></div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-rating">4.9 Rating</div>
+      <p class="review-text">"The quality was unmatched. We submitted our request on Monday and had polished results by Wednesday."</p>
+      <div class="review-author">
+        <img class="review-avatar" src="https://i.pinimg.com/1200x/19/1d/22/191d2215073c19d59055c807498089a3.jpg" alt="Jesse Leigh" />
+        <div><div class="review-name">Jesse Leigh</div><div class="review-role">CEO & Founder</div></div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-rating">4.9 Rating</div>
+      <p class="review-text">"We've tried other agencies — none compare to Celestiq. Professional, reliable, and seriously results-driven."</p>
+      <div class="review-author">
+        <img class="review-avatar" src="https://i.pinimg.com/1200x/19/1d/22/191d2215073c19d59055c807498089a3.jpg" alt="Benjamin Daul" />
+        <div><div class="review-name">Benjamin Daul</div><div class="review-role">Head of Engineering</div></div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-rating">5.0 Rating</div>
+      <p class="review-text">"Celestiq completely transformed how we approach growth. The turnaround time is insane and the output's always on-brand."</p>
+      <div class="review-author">
+        <img class="review-avatar" src="https://i.pinimg.com/1200x/19/1d/22/191d2215073c19d59055c807498089a3.jpg" alt="Michael Joseph" />
+        <div><div class="review-name">Michael Joseph</div><div class="review-role">Head of Content</div></div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-rating">5.0 Rating</div>
+      <p class="review-text">"It felt like an in-house team. Communication was seamless, and every deliverable was spot on from the first pass."</p>
+      <div class="review-author">
+        <img class="review-avatar" src="https://i.pinimg.com/1200x/19/1d/22/191d2215073c19d59055c807498089a3.jpg" alt="Amy Louise" />
+        <div><div class="review-name">Amy Louise</div><div class="review-role">Customer Success Manager</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COUNTERS -->
+<div class="counters-section fade-in">
+  <div class="counter-item"><div class="counter-num" data-target="5">0</div><div class="counter-label">Years in the game</div></div>
+  <div class="counter-item"><div class="counter-num" data-target="98">0</div><div class="counter-label">Client satisfaction %</div></div>
+  <div class="counter-item"><div class="counter-num" data-target="120">0</div><div class="counter-label">Happy clients</div></div>
+  <div class="counter-item"><div class="counter-num" data-target="50">0</div><div class="counter-label">M+ Revenue generated</div></div>
+</div>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="pricing-header fade-in">
+    <div class="section-tag">/ 008 / Pricing</div>
+    <h2 class="section-title">Flexible plans for every stage.</h2>
+    <p class="section-subtitle">Pick your plan and start today. One flat fee. Unlimited work. Zero stress.</p>
+  </div>
+  <div class="pricing-grid fade-in">
+    <div class="pricing-card">
+      <div class="pricing-plan">Standard</div>
+      <div class="pricing-desc">For founders who need ongoing support.</div>
+      <div class="pricing-price">₹29,999</div>
+      <div class="pricing-period">/month · billed annually</div>
+      <div class="pricing-divider"></div>
+      <ul class="pricing-features">
+        <li>One request at a time</li>
+        <li>Unlimited requests</li>
+        <li>Unlimited revisions</li>
+        <li>Shopify development</li>
+        <li>AI creatives & video</li>
+        <li>Source files included</li>
+      </ul>
+      <a href="mailto:hello.celestiq@gmail.com" class="btn-primary" style="justify-content:center;">Get in touch</a>
+    </div>
+    <div class="pricing-card featured">
+      <div class="pricing-plan">Pro</div>
+      <div class="pricing-desc">For teams that want to move faster.</div>
+      <div class="pricing-price">₹49,999</div>
+      <div class="pricing-period">/month · billed annually</div>
+      <div class="pricing-divider"></div>
+      <ul class="pricing-features">
+        <li>Two requests in parallel</li>
+        <li>Everything in Standard</li>
+        <li>Priority delivery</li>
+        <li>Performance marketing</li>
+        <li>Dedicated client portal</li>
+        <li>Monthly strategy call</li>
+      </ul>
+      <a href="mailto:hello.celestiq@gmail.com" class="btn-primary" style="justify-content:center;">Get in touch</a>
+    </div>
+    <div class="pricing-card">
+      <div class="pricing-plan">Scale</div>
+      <div class="pricing-desc">For teams with high-volume needs.</div>
+      <div class="pricing-price">₹79,999</div>
+      <div class="pricing-period">/month · billed annually</div>
+      <div class="pricing-divider"></div>
+      <ul class="pricing-features">
+        <li>Multiple parallel requests</li>
+        <li>Everything in Pro</li>
+        <li>Dedicated account lead</li>
+        <li>Custom workflows</li>
+        <li>Quarterly strategy call</li>
+        <li>Priority support</li>
+      </ul>
+      <a href="mailto:hello.celestiq@gmail.com" class="btn-primary" style="justify-content:center;">Get in touch</a>
+    </div>
+  </div>
+  <div class="pricing-badges fade-in">
+    <span class="pricing-badge">Avg. 48 hour delivery</span>
+    <span class="pricing-badge">Pause anytime</span>
+    <span class="pricing-badge">Async communication</span>
+  </div>
+</section>
+
+<!-- FAQs -->
+<section id="faqs">
+  <div class="faqs-inner">
+    <div class="fade-in">
+      <div class="section-tag">/ 009 / FAQs</div>
+      <h2 class="section-title">Questions? Answers.</h2>
+      <p class="section-subtitle">Everything you need to know about our digital agency subscription.</p>
+      <a href="mailto:hello.celestiq@gmail.com" class="btn-ghost">Ask a question</a>
+    </div>
+    <div class="faq-list fade-in">
+      <div class="faq-item open">
+        <button class="faq-question">How does the subscription model work? <span class="faq-icon">+</span></button>
+        <div class="faq-answer">You subscribe to a plan, gain access to our client portal, and start submitting requests immediately. We work through them one at a time (or two in parallel on Pro), delivering within 48 hours on average.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">What kind of tasks can I request? <span class="faq-icon">+</span></button>
+        <div class="faq-answer">Shopify store builds & tweaks, performance marketing campaigns (Meta, Google, TikTok), AI-generated creatives, product photography, video editing, reels, ad cuts — anything within our four service areas.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">How fast will I receive my deliverables? <span class="faq-icon">+</span></button>
+        <div class="faq-answer">Most requests are delivered within 48 business hours. More complex Shopify builds or video projects may take 3–5 days. We always set expectations upfront.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">What tools do you use to manage the work? <span class="faq-icon">+</span></button>
+        <div class="faq-answer">We use a dedicated project management portal (Notion or Linear), Slack for async communication, and shared drive for file delivery. No endless email threads.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Can I cancel or pause anytime? <span class="faq-icon">+</span></button>
+        <div class="faq-answer">Absolutely. You can pause or cancel your subscription at any time with no penalty. Your remaining days are preserved if you pause and return later.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">What if I'm not happy with a delivery? <span class="faq-icon">+</span></button>
+        <div class="faq-answer">We offer unlimited revisions until you're 100% satisfied. Your happiness is the only metric that matters to us.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Who owns the work you deliver? <span class="faq-icon">+</span></button>
+        <div class="faq-answer">You own everything 100%. All source files, ad accounts, and assets are transferred to you in full — no strings attached.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<div class="cta-band fade-in">
+  <p class="cta-title">Ready to <em>scale</em>?<br/>Let's build something <em>great.</em></p>
+  <a href="mailto:hello.celestiq@gmail.com" class="btn-primary" style="font-size:15px;padding:16px 36px;">Book an intro call →</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-newsletter-label">Newsletter</div>
+      <p class="footer-newsletter-desc">Stay updated with growth strategies, new services, and agency insights.</p>
+      <div class="newsletter-form">
+        <input type="email" placeholder="Your email address" />
+        <button>Send</button>
+      </div>
+      <div class="footer-follow-label">/Follow us</div>
+      <div class="footer-socials">
+        <a href="#" class="footer-social">𝕏</a>
+        <a href="#" class="footer-social">in</a>
+        <a href="#" class="footer-social">▷</a>
+        <a href="#" class="footer-social">◎</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-label">/Navigation</div>
+      <ul class="footer-col-links">
+        <li><a href="#header">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-label">/Resources</div>
+      <ul class="footer-col-links">
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">Case Studies</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-label">/Contact</div>
+      <ul class="footer-col-links">
+        <li><a href="mailto:hello.celestiq@gmail.com">hello.celestiq@gmail.com</a></li>
+        <li><a href="tel:8788235014">+91 8788235014</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">©2026 Celestiq.</span>
+    <span class="footer-copy">Built with care.</span>
+  </div>
+</footer>
+
+<!-- BIG WORDMARK — Formix-style -->
+<div class="footer-wordmark">
+  <div class="wordmark-text">Celestiq</div>
+</div>
+
+<script>
+  // ── Theme Toggle ──
+  const html = document.documentElement;
+  const btn = document.getElementById('themeToggle');
+  
+  function setTheme(theme) {
+    html.setAttribute('data-theme', theme);
+    btn.textContent = theme === 'dark' ? '☀' : '☾';
+    try { localStorage.setItem('celestiq-theme', theme); } catch(e){}
+  }
+  
+  // Load saved preference
+  try {
+    const saved = localStorage.getItem('celestiq-theme');
+    if (saved) setTheme(saved);
+  } catch(e){}
+  
+  btn.addEventListener('click', () => {
+    const current = html.getAttribute('data-theme');
+    setTheme(current === 'dark' ? 'light' : 'dark');
+  });
+
+  // ── Mobile Menu ──
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  
+  hamburger.addEventListener('click', () => {
+    const open = mobileMenu.classList.toggle('open');
+    hamburger.classList.toggle('open', open);
+  });
+  
+  function closeMobile() {
+    mobileMenu.classList.remove('open');
+    hamburger.classList.remove('open');
+  }
+
+  // Close mobile menu on resize
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 900) closeMobile();
+  });
+
+  // ── FAQ Accordion ──
+  document.querySelectorAll('.faq-question').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+
+  // ── Fade-in on scroll ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.07 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // ── Counter animation ──
+  function animateCounters() {
+    document.querySelectorAll('[data-target]').forEach(el => {
+      const target = parseInt(el.dataset.target);
+      let current = 0;
+      const step = Math.ceil(target / 60);
+      const timer = setInterval(() => {
+        current = Math.min(current + step, target);
+        const suffix = el.dataset.target === '98' ? '%' : el.dataset.target === '50' ? 'M+' : '+';
+        el.textContent = current + suffix;
+        if (current >= target) clearInterval(timer);
+      }, 22);
+    });
+  }
+  const counterSection = document.querySelector('.counters-section');
+  const counterObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { animateCounters(); counterObs.disconnect(); }});
+  }, { threshold: 0.3 });
+  if (counterSection) counterObs.observe(counterSection);
+</script>
+</body>
+</html>
