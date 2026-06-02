@@ -183,8 +183,9 @@ nav {
 
 /* ───── HERO ───── */
 #header {
-  min-height: 100vh;
-  padding-top: 64px;
+  height: 90vh;
+  /* padding-top: 64px; */
+  padding: 64px 36px 0;
   display: grid;
   grid-template-columns: 1fr 1fr;
   position: relative;
@@ -309,6 +310,9 @@ nav {
   overflow: hidden;
   position: relative;
   display: flex;
+  height: 100%;
+  padding: 0 20px;
+  align-self: stretch;
   transition: background 0.35s, border-color 0.35s;
 }
 
@@ -336,7 +340,7 @@ nav {
 }
 .hero-img-item img {
   width: 100%;
-  height: 260px;
+  height: 360px;
   object-fit: cover;
   display: block;
   filter: var(--strip-filter);
@@ -674,19 +678,27 @@ footer {
 }
 .footer-top {
   display: grid;
-  grid-template-columns: 1.5fr 1fr 1fr 1fr;
-  gap: 48px;
+  grid-template-columns: 1.8fr 1fr 1fr 1fr;
+  gap: 0;
   padding-bottom: 56px;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px dashed var(--border-light);
   transition: border-color 0.35s;
 }
-.footer-newsletter-label { font-size:12px; color:var(--text-dim); letter-spacing:1px; text-transform:uppercase; margin-bottom:14px; transition:color 0.35s; }
+.footer-col {
+  padding: 0 40px;
+  border-right: 1px dashed var(--border-light);
+  transition: border-color 0.35s;
+}
+.footer-col:first-child { padding-left: 0; }
+.footer-col:last-child { border-right: none; padding-right: 0; }
+
+.footer-newsletter-label { font-size:20px; font-weight:500; color:var(--text); margin-bottom:12px; letter-spacing:-0.3px; transition:color 0.35s; }
 .footer-newsletter-desc { font-size:14px; color:var(--text-muted); line-height:1.6; margin-bottom:18px; transition:color 0.35s; }
 .newsletter-form {
   display:flex; gap:0;
-  border:1px solid var(--border-light); border-radius:999px;
-  overflow:hidden; background:var(--surface);
-  transition:border-color 0.35s, background 0.35s;
+  border:1px dashed var(--border-light); border-radius:999px;
+  overflow:hidden; background:transparent;
+  transition:border-color 0.35s;
 }
 .newsletter-form input {
   flex:1; background:none; border:none; outline:none;
@@ -696,8 +708,9 @@ footer {
 .newsletter-form input::placeholder { color:var(--text-dim); }
 .newsletter-form button {
   background:var(--btn-bg); color:var(--btn-color);
-  border:none; padding:11px 18px; font-family:'DM Sans',sans-serif;
+  border:none; padding:10px 16px; font-family:'DM Sans',sans-serif;
   font-size:13px; font-weight:600; cursor:pointer; border-radius:999px; margin:3px;
+  display:flex; align-items:center; gap:4px;
   transition:opacity 0.2s, background 0.35s, color 0.35s;
 }
 .newsletter-form button:hover { opacity:0.85; }
@@ -705,48 +718,50 @@ footer {
 .footer-follow-label { font-size:12px; color:var(--text-dim); letter-spacing:1px; text-transform:uppercase; margin-bottom:14px; margin-top:22px; transition:color 0.35s; }
 .footer-socials { display:flex; gap:10px; }
 .footer-social {
-  width:34px; height:34px; border-radius:50%; border:1px solid var(--border);
+  width:34px; height:34px; border-radius:50%; border:1px solid var(--border-light);
   display:flex; align-items:center; justify-content:center;
   color:var(--text-muted); text-decoration:none; font-size:13px;
   transition:border-color 0.2s, color 0.2s, background 0.35s;
 }
-.footer-social:hover { border-color:var(--border-light); color:var(--text); }
+.footer-social:hover { color:var(--text); background:var(--surface); }
 
 .footer-col-label { font-size:12px; color:var(--text-dim); letter-spacing:1px; text-transform:uppercase; margin-bottom:18px; transition:color 0.35s; }
 .footer-col-links { list-style:none; display:flex; flex-direction:column; gap:12px; }
 .footer-col-links a { color:var(--text-muted); text-decoration:none; font-size:14px; transition:color 0.2s; }
 .footer-col-links a:hover { color:var(--text); }
 
-.footer-bottom {
-  padding:22px 0;
-  display:flex; align-items:center; justify-content:space-between;
-  flex-wrap:wrap; gap:10px;
-}
-.footer-copy { font-size:13px; color:var(--text-dim); transition:color 0.35s; }
-.footer-copy a { color:var(--text-muted); text-decoration:none; }
-.footer-copy a:hover { color:var(--text); }
-
-/* ─── BIG WORDMARK (reference style) ─── */
+/* ─── BIG WORDMARK ─── */
 .footer-wordmark {
   overflow: hidden;
-  border-top: 1px solid var(--border);
-  padding: 0;
+  border-top: 1px dashed var(--border-light);
   background: var(--bg);
   transition: background 0.35s, border-color 0.35s;
 }
 .wordmark-text {
   font-family: 'DM Serif Display', serif;
-  font-size: clamp(100px, 18vw, 220px);
-  letter-spacing: -6px;
-  color: var(--wordmark-opacity);
-  line-height: 0.85;
+  font-size: clamp(100px, 17vw, 280px);
+  letter-spacing: -4px;
+  color: var(--text);
+  opacity: 0.6;
+  line-height: 0.88;
   user-select: none;
   white-space: nowrap;
   display: block;
-  padding: 0 0 0 -10px;
-  margin: 0;
+  width: 100%;
+  padding: 0 0 60px;
+  text-align: center;
   transition: color 0.35s;
 }
+.footer-bottom {
+  padding: 20px 36px;
+  display:flex; align-items:center; justify-content:space-between;
+  flex-wrap:wrap; gap:10px;
+  border-top: 1px dashed var(--border-light);
+  transition: border-color 0.35s;
+}
+.footer-copy { font-size:13px; color:var(--text-dim); transition:color 0.35s; }
+.footer-copy a { color:var(--text-muted); text-decoration:none; }
+.footer-copy a:hover { color:var(--text); }
 
 /* ───── FADE IN ───── */
 .fade-in { opacity:0; transform:translateY(22px); transition:opacity 0.6s ease, transform 0.6s ease; }
@@ -790,7 +805,11 @@ footer {
   .pricing-grid { grid-template-columns: 1fr; }
   .faqs-inner { grid-template-columns: 1fr; gap: 40px; }
   .footer-top { grid-template-columns: 1fr 1fr; }
-  .wordmark-text { font-size: clamp(72px, 20vw, 140px); letter-spacing: -3px; }
+  .footer-col { padding: 0 20px; }
+  .footer-col:first-child { padding-left: 0; }
+  .footer-col:nth-child(2n) { border-right: none; }
+  .wordmark-text { font-size: clamp(72px, 18vw, 160px); letter-spacing: -2px; text-align: center; padding: 0 20px; }
+  .footer-bottom { padding: 16px 20px; }
 }
 
 @media (max-width: 600px) {
@@ -799,10 +818,14 @@ footer {
   .hero-left { padding: 48px 16px 40px; }
   .hero-title { font-size: clamp(38px, 10vw, 60px); letter-spacing: -1.5px; }
   .footer-top { grid-template-columns: 1fr; }
+  .footer-col { padding: 28px 0; border-right: none; border-bottom: 1px dashed var(--border-light); }
+  .footer-col:first-child { padding-top: 0; }
+  .footer-col:last-child { border-bottom: none; }
   .counters-section { grid-template-columns: 1fr 1fr; }
   .reviews-grid { grid-template-columns: 1fr; }
   .pricing-grid { grid-template-columns: 1fr; }
-  .wordmark-text { font-size: clamp(60px, 22vw, 100px); letter-spacing: -2px; }
+  .wordmark-text { font-size: clamp(60px, 20vw, 100px); letter-spacing: -1.5px; text-align: center; padding: 0 16px; }
+  .footer-bottom { padding: 14px 16px; }
   .hero-right { height: 300px; }
   .hero-img-item img { height: 270px; }
 }
@@ -1347,12 +1370,12 @@ footer {
 <!-- FOOTER -->
 <footer>
   <div class="footer-top">
-    <div>
+    <div class="footer-col">
       <div class="footer-newsletter-label">Newsletter</div>
       <p class="footer-newsletter-desc">Stay updated with growth strategies, new services, and agency insights.</p>
       <div class="newsletter-form">
-        <input type="email" placeholder="Your email address" />
-        <button>Send</button>
+        <input type="email" placeholder="Your Email" />
+        <button>Send ↗</button>
       </div>
       <div class="footer-follow-label">/Follow us</div>
       <div class="footer-socials">
@@ -1362,7 +1385,7 @@ footer {
         <a href="#" class="footer-social">◎</a>
       </div>
     </div>
-    <div>
+    <div class="footer-col">
       <div class="footer-col-label">/Navigation</div>
       <ul class="footer-col-links">
         <li><a href="#header">Home</a></li>
@@ -1371,7 +1394,7 @@ footer {
         <li><a href="#pricing">Pricing</a></li>
       </ul>
     </div>
-    <div>
+    <div class="footer-col">
       <div class="footer-col-label">/Resources</div>
       <ul class="footer-col-links">
         <li><a href="#">Privacy Policy</a></li>
@@ -1379,7 +1402,7 @@ footer {
         <li><a href="#">Case Studies</a></li>
       </ul>
     </div>
-    <div>
+    <div class="footer-col">
       <div class="footer-col-label">/Contact</div>
       <ul class="footer-col-links">
         <li><a href="mailto:hello.celestiq@gmail.com">hello.celestiq@gmail.com</a></li>
@@ -1387,15 +1410,15 @@ footer {
       </ul>
     </div>
   </div>
+</footer>
+
+<!-- BIG WORDMARK + COPYRIGHT -->
+<div class="footer-wordmark">
+  <div class="wordmark-text">Celestiq</div>
   <div class="footer-bottom">
     <span class="footer-copy">©2026 Celestiq.</span>
     <span class="footer-copy">Built with care.</span>
   </div>
-</footer>
-
-<!-- BIG WORDMARK — Formix-style -->
-<div class="footer-wordmark">
-  <div class="wordmark-text">Celestiq</div>
 </div>
 
 <script>
