@@ -74,12 +74,37 @@ nav {
   transition: background 0.35s ease;
 }
 
+.nav-logo-wrap {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  gap: 1px;
+  line-height: 1;
+}
 .nav-logo {
   font-family: 'DM Serif Display', serif;
-  font-size: 21px;
+  font-size: 18px;
   color: var(--text);
-  text-decoration: none;
   letter-spacing: -0.3px;
+  transition: color 0.35s;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.nav-logo-media {
+  font-size: 13px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.nav-logo-tag {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text-dim);
   transition: color 0.35s;
 }
 
@@ -226,13 +251,14 @@ nav {
 
 .hero-title {
   font-family: 'DM Serif Display', serif;
-  font-size: clamp(42px, 5.5vw, 88px);
-  line-height: 1.03;
-  letter-spacing: -2.5px;
+  font-size: clamp(40px, 5vw, 80px);
+  line-height: 1.05;
+  letter-spacing: -2px;
   color: var(--text);
   margin-bottom: 24px;
   transition: color 0.35s;
 }
+.hero-title-dim { color: var(--text-muted); transition: color 0.35s; }
 
 .hero-subtitle {
   font-size: 16px;
@@ -303,64 +329,86 @@ nav {
 .trust-text { font-size: 13px; color: var(--text-muted); transition: color 0.35s; }
 .trust-text strong { color: var(--text); transition: color 0.35s; }
 
-/* Hero Right — scroll loop */
+/* Hero Right — single featured image */
 .hero-right {
-  background: var(--hero-right-bg);
   border-left: 1px solid var(--border);
   overflow: hidden;
   position: relative;
-  display: flex;
   height: 100%;
-  padding: 0 20px;
   align-self: stretch;
-  transition: background 0.35s, border-color 0.35s;
+  transition: border-color 0.35s;
 }
-
-.hero-scroll-track {
-  display: flex;
-  flex-direction: column;
-  animation: heroScroll 22s linear infinite;
-  gap: 12px;
-  padding: 12px;
+.hero-feat-img {
   width: 100%;
-}
-.hero-scroll-track:hover { animation-play-state: paused; }
-
-@keyframes heroScroll {
-  0% { transform: translateY(0); }
-  100% { transform: translateY(-50%); }
-}
-
-.hero-img-item {
-  width: 100%;
-  border-radius: 16px;
-  overflow: hidden;
-  flex-shrink: 0;
-  position: relative;
-}
-.hero-img-item img {
-  width: 100%;
-  height: 360px;
+  height: 100%;
   object-fit: cover;
   display: block;
-  filter: var(--strip-filter);
-  transition: filter 0.3s, transform 0.4s;
+  transition: transform 0.7s cubic-bezier(.16,1,.3,1);
 }
-.hero-img-item:hover img { filter: grayscale(0%); transform: scale(1.03); }
-.hero-img-label {
+.hero-right:hover .hero-feat-img { transform: scale(1.04); }
+.hero-img-cta {
   position: absolute;
-  bottom: 12px;
-  left: 14px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  border-radius: 999px;
+  padding: 14px 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+  border: 1px solid var(--border-light);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: background 0.2s, transform 0.2s, opacity 0.35s;
+  opacity: 0;
+}
+.hero-right:hover .hero-img-cta { opacity: 1; transform: translate(-50%, -50%) scale(1.04); }
+.hero-img-cta-arrow {
+  width: 28px; height: 28px;
+  background: var(--btn-bg);
+  color: var(--btn-color);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px;
+  transition: background 0.35s, color 0.35s;
+}
+
+/* Logo grid */
+.logo-grid-section {
+  border-bottom: 1px solid var(--border);
+  transition: border-color 0.35s;
+}
+.logo-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+}
+.logo-cell {
+  padding: 22px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 1px solid var(--border);
+  border-top: 1px solid var(--border);
+  transition: border-color 0.35s, background 0.2s;
+}
+.logo-cell:last-child { border-right: none; }
+.logo-cell:hover { background: var(--surface); }
+.logo-cell-text {
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 1px;
   text-transform: uppercase;
-  color: rgba(255,255,255,0.7);
-  background: rgba(0,0,0,0.4);
-  backdrop-filter: blur(6px);
-  padding: 4px 10px;
-  border-radius: 999px;
+  color: var(--text-dim);
+  white-space: nowrap;
+  transition: color 0.2s;
 }
+.logo-cell:hover .logo-cell-text { color: var(--text-muted); }
 
 /* ───── MARQUEE ───── */
 .marquee-section {
@@ -453,14 +501,66 @@ section { padding: 96px 36px; }
 /* ───── WHY ───── */
 #why {
   border-bottom: 1px solid var(--border);
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 80px;
+  display: flex;
+  flex-direction: column;
   align-items: center;
+  text-align: center;
+  padding-top: 100px;
+  padding-bottom: 100px;
+  gap: 0;
   transition: border-color 0.35s;
 }
-.why-number { font-size:11px; letter-spacing:2px; color:var(--text-dim); text-transform:uppercase; margin-bottom:16px; transition:color 0.35s; }
-.why-body { font-size:17px; color:var(--text-muted); line-height:1.72; max-width:480px; transition:color 0.35s; }
+.why-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--border-light);
+  border-radius: 999px;
+  padding: 6px 16px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 48px;
+  transition: color 0.35s, border-color 0.35s;
+}
+.why-statement {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(28px, 4.2vw, 68px);
+  line-height: 1.18;
+  letter-spacing: -1.5px;
+  max-width: 1060px;
+  margin-bottom: 52px;
+}
+.why-statement .why-dark { color: var(--text); transition: color 0.35s; }
+.why-statement .why-dim  { color: var(--text-dim); transition: color 0.35s; }
+.why-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: transparent;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  border: 1px solid var(--border-light);
+  border-radius: 999px;
+  padding: 12px 20px 12px 24px;
+  transition: border-color 0.2s, color 0.35s;
+}
+.why-cta:hover { border-color: var(--text-muted); }
+.why-cta-icon {
+  width: 32px; height: 32px;
+  background: var(--btn-bg);
+  color: var(--btn-color);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  transition: background 0.35s, color 0.35s;
+}
 
 /* ───── SERVICES ───── */
 #services { border-bottom: 1px solid var(--border); transition: border-color 0.35s; }
@@ -783,17 +883,12 @@ footer {
   /* Hero becomes stacked */
   #header { grid-template-columns: 1fr; }
   .hero-left { padding: 60px 20px 48px; }
-  .hero-right {
-    height: 380px;
-    border-left: none;
-    border-top: 1px solid var(--border);
-  }
-  .hero-scroll-track { flex-direction: row; animation: heroScrollH 22s linear infinite; gap: 12px; padding: 12px; }
-  @keyframes heroScrollH { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
-  .hero-img-item { width: 260px; height: 100%; }
-  .hero-img-item img { width: 260px; height: 340px; }
+  .hero-right { height: 380px; border-left: none; border-top: 1px solid var(--border); }
+  .logo-grid { grid-template-columns: repeat(4, 1fr); }
+  .logo-cell:nth-child(4n) { border-right: none; }
+  .logo-cell:nth-child(n+5) { border-top: 1px solid var(--border); }
 
-  #why { grid-template-columns: 1fr; gap: 36px; }
+  #why { padding-top: 64px; padding-bottom: 64px; }
   .services-header { grid-template-columns: 1fr; }
   .services-grid { grid-template-columns: 1fr; }
   .process-header { grid-template-columns: 1fr; }
@@ -827,7 +922,8 @@ footer {
   .wordmark-text { font-size: clamp(60px, 20vw, 100px); letter-spacing: -1.5px; text-align: center; padding: 0 16px; }
   .footer-bottom { padding: 14px 16px; }
   .hero-right { height: 300px; }
-  .hero-img-item img { height: 270px; }
+  .logo-grid { grid-template-columns: repeat(2, 1fr); }
+  .logo-cell:nth-child(2n) { border-right: none; }
 }
 </style>
 </head>
@@ -835,7 +931,10 @@ footer {
 
 <!-- NAV -->
 <nav>
-  <a href="#header" class="nav-logo">Celestiq</a>
+  <a href="#header" class="nav-logo-wrap">
+    <span class="nav-logo">Celestiq <span class="nav-logo-media">Media</span></span>
+    <span class="nav-logo-tag">/ 001 / Digital Agency</span>
+  </a>
   <ul class="nav-links">
     <li><a href="#header">Home</a></li>
     <li><a href="#services">Services</a></li>
@@ -870,7 +969,7 @@ footer {
       <span class="badge-dot"></span>
       2 slots available this month
     </div>
-    <h1 class="hero-title">All the growth you need. One monthly rate.</h1>
+    <h1 class="hero-title">All the Design You Need. <span class="hero-title-dim">One Monthly Rate.</span></h1>
     <p class="hero-subtitle">A digital agency for startups and founders who need senior-level work, fast — without the overhead of a full-time team.</p>
     <div class="hero-actions">
       <a href="mailto:hello.celestiq@gmail.com" class="btn-primary">Book an intro call →</a>
@@ -885,107 +984,46 @@ footer {
       </div>
       <div class="trust-info">
         <div class="trust-stars">★★★★★</div>
-        <p class="trust-text"><strong>Trusted by 100+ businesses</strong> — They hit their targets. You're next.</p>
+        <p class="trust-text"><strong>Trusted by 100+ businesses</strong></p>
+        <p class="trust-text" style="font-size:11px;letter-spacing:1px;text-transform:uppercase;margin-top:2px;">They hit their targets — You're next.</p>
       </div>
     </div>
   </div>
 
-  <!-- RIGHT: continuous scroll loop -->
+  <!-- RIGHT: featured image -->
   <div class="hero-right">
-    <div class="hero-scroll-track" id="heroTrack">
-      <div class="hero-img-item">
-        <img src="https://i.pinimg.com/1200x/19/1d/22/191d2215073c19d59055c807498089a3.jpg" alt="Shopify Development" />
-        <div class="hero-img-label">Shopify Dev</div>
-      </div>
-      <div class="hero-img-item">
-        <img src="https://i.pinimg.com/1200x/19/1d/22/191d2215073c19d59055c807498089a3.jpg" alt="Performance Marketing" />
-        <div class="hero-img-label">Performance Mktg</div>
-      </div>
-      <div class="hero-img-item">
-        <img src="https://i.pinimg.com/1200x/19/1d/22/191d2215073c19d59055c807498089a3.jpg" alt="AI Creatives" />
-        <div class="hero-img-label">AI Creatives</div>
-      </div>
-      <div class="hero-img-item">
-        <img src="https://i.pinimg.com/1200x/19/1d/22/191d2215073c19d59055c807498089a3.jpg" alt="Video Editing" />
-        <div class="hero-img-label">Video Editing</div>
-      </div>
-      <div class="hero-img-item">
-        <img src="https://i.pinimg.com/1200x/19/1d/22/191d2215073c19d59055c807498089a3.jpg" alt="Brand Design" />
-        <div class="hero-img-label">Brand Design</div>
-      </div>
-      <!-- Duplicate for seamless loop -->
-      <div class="hero-img-item">
-        <img src="https://i.pinimg.com/1200x/19/1d/22/191d2215073c19d59055c807498089a3.jpg" alt="Shopify Development" />
-        <div class="hero-img-label">Shopify Dev</div>
-      </div>
-      <div class="hero-img-item">
-        <img src="https://i.pinimg.com/1200x/19/1d/22/191d2215073c19d59055c807498089a3.jpg" alt="Performance Marketing" />
-        <div class="hero-img-label">Performance Mktg</div>
-      </div>
-      <div class="hero-img-item">
-        <img src="https://i.pinimg.com/1200x/19/1d/22/191d2215073c19d59055c807498089a3.jpg" alt="AI Creatives" />
-        <div class="hero-img-label">AI Creatives</div>
-      </div>
-      <div class="hero-img-item">
-        <img src="https://i.pinimg.com/1200x/19/1d/22/191d2215073c19d59055c807498089a3.jpg" alt="Video Editing" />
-        <div class="hero-img-label">Video Editing</div>
-      </div>
-      <div class="hero-img-item">
-        <img src="https://i.pinimg.com/1200x/19/1d/22/191d2215073c19d59055c807498089a3.jpg" alt="Brand Design" />
-        <div class="hero-img-label">Brand Design</div>
-      </div>
-    </div>
+    <img class="hero-feat-img" src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1200&q=80" alt="Creative work" />
+    <a href="#work" class="hero-img-cta">
+      View all projects
+      <span class="hero-img-cta-arrow">↗</span>
+    </a>
   </div>
 </section>
 
-<!-- MARQUEE -->
-<div class="marquee-section">
-  <div class="marquee-track">
-    <span class="marquee-item">Shopify Development</span>
-    <span class="marquee-item">Performance Marketing</span>
-    <span class="marquee-item">AI Creatives</span>
-    <span class="marquee-item">Video Editing</span>
-    <span class="marquee-item">Shopify Development</span>
-    <span class="marquee-item">Performance Marketing</span>
-    <span class="marquee-item">AI Creatives</span>
-    <span class="marquee-item">Video Editing</span>
-    <span class="marquee-item">Shopify Development</span>
-    <span class="marquee-item">Performance Marketing</span>
-    <span class="marquee-item">AI Creatives</span>
-    <span class="marquee-item">Video Editing</span>
-    <span class="marquee-item">Shopify Development</span>
-    <span class="marquee-item">Performance Marketing</span>
-    <span class="marquee-item">AI Creatives</span>
-    <span class="marquee-item">Video Editing</span>
-  </div>
-</div>
-
-<!-- SCROLLING PROJECTS STRIP -->
-<div class="projects-strip">
-  <div class="projects-strip-track">
-    <img class="strip-img" src="https://i.pinimg.com/1200x/19/1d/22/191d2215073c19d59055c807498089a3.jpg" alt="project" />
-    <img class="strip-img" src="https://i.pinimg.com/1200x/19/1d/22/191d2215073c19d59055c807498089a3.jpg" alt="project" />
-    <img class="strip-img" src="https://i.pinimg.com/1200x/19/1d/22/191d2215073c19d59055c807498089a3.jpg" alt="project" />
-    <img class="strip-img" src="https://i.pinimg.com/1200x/19/1d/22/191d2215073c19d59055c807498089a3.jpg" alt="project" />
-    <img class="strip-img" src="https://i.pinimg.com/1200x/19/1d/22/191d2215073c19d59055c807498089a3.jpg" alt="project" />
-    <img class="strip-img" src="https://i.pinimg.com/1200x/19/1d/22/191d2215073c19d59055c807498089a3.jpg" alt="project" />
-    <img class="strip-img" src="https://i.pinimg.com/1200x/19/1d/22/191d2215073c19d59055c807498089a3.jpg" alt="project" />
-    <img class="strip-img" src="https://i.pinimg.com/1200x/19/1d/22/191d2215073c19d59055c807498089a3.jpg" alt="project" />
-    <img class="strip-img" src="https://i.pinimg.com/1200x/19/1d/22/191d2215073c19d59055c807498089a3.jpg" alt="project" />
-    <img class="strip-img" src="https://i.pinimg.com/1200x/19/1d/22/191d2215073c19d59055c807498089a3.jpg" alt="project" />
+<!-- LOGO GRID -->
+<div class="logo-grid-section">
+  <div class="logo-grid">
+    <div class="logo-cell"><span class="logo-cell-text">ArcCommerce</span></div>
+    <div class="logo-cell"><span class="logo-cell-text">DriftLabs</span></div>
+    <div class="logo-cell"><span class="logo-cell-text">ShopFusion</span></div>
+    <div class="logo-cell"><span class="logo-cell-text">GrowthMeta</span></div>
+    <div class="logo-cell"><span class="logo-cell-text">PixelAI</span></div>
+    <div class="logo-cell"><span class="logo-cell-text">FrameCut</span></div>
+    <div class="logo-cell"><span class="logo-cell-text">NovaBrands</span></div>
+    <div class="logo-cell"><span class="logo-cell-text">LaunchKit</span></div>
   </div>
 </div>
 
 <!-- WHY -->
 <section id="why" class="fade-in">
-  <div>
-    <div class="why-number">/ 002 / Why Celestiq</div>
-    <h2 class="section-title" style="margin-bottom:0;">The smarter way to grow.</h2>
-  </div>
-  <div>
-    <p class="why-body">Hiring in-house teams takes months. Agencies are slow and unpredictable. Freelancers come and go. Celestiq is growth on subscription — senior work, flat monthly rate, delivered in days. No calls, no scoping, no surprises.</p>
-    <a href="#process" class="btn-ghost" style="margin-top:28px; display:inline-flex;">See how it works</a>
-  </div>
+  <div class="why-badge">/ 002 / Why Celestiq</div>
+  <p class="why-statement">
+    <span class="why-dark">Hiring in-house teams takes months. Agencies are slow and unpredictable. Freelancers come and go. Celestiq is growth on subscription —</span><span class="why-dim"> senior work, flat monthly rate, delivered in days. No calls, no scoping, no surprises.</span>
+  </p>
+  <a href="#process" class="why-cta">
+    See how it works
+    <span class="why-cta-icon">↓</span>
+  </a>
 </section>
 
 <!-- SERVICES -->
